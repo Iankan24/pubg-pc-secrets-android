@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Secretos PUBG PC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Tactical Bar -->
+    <header class="topbar">
+      <button id="btnMapPicker" class="map-pill" type="button" aria-label="Cambiar mapa">
+        <span class="map-pill-dot" id="mapDot"></span>
+        <span class="map-pill-text">
+          <strong id="topMapName">Erangel</strong>
+          <small id="topMapSub">15 secretas · 7 búnkeres</small>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div class="top-actions">
+        <button id="btnGrid" class="icon-btn active" type="button" title="Cuadrícula A1-H8" aria-label="Cuadrícula">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M3 15h18M9 3v18M15 3v18M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>
+        </button>
+        <button id="btnWake" class="icon-btn" type="button" title="Mantener pantalla encendida" aria-label="Pantalla siempre encendida">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button id="btnGuide" class="icon-btn" type="button" title="Guía del mapa y llaves" aria-label="Guía del mapa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="main-area">
+      <!-- VIEW 1: MAPA INTERACTIVO -->
+      <section id="viewMap" class="view active">
+        <!-- Filter chips overlay -->
+        <div class="filter-bar" id="filterBar"></div>
+
+        <!-- Map Viewport -->
+        <div id="mapViewport" class="map-viewport">
+          <div id="mapStage" class="map-stage">
+            <img id="mapImage" class="map-img" alt="Mapa táctico de PUBG" draggable="false" />
+            <div id="gridLayer" class="grid-layer"></div>
+            <div id="pinsLayer" class="pins-layer"></div>
+          </div>
+        </div>
+
+        <!-- Zoom & Quick Action Floating Controls -->
+        <div class="map-hud-right">
+          <button id="btnZoomIn" class="hud-btn" type="button" aria-label="Acercar">+</button>
+          <span id="zoomBadge" class="zoom-badge">1.0×</span>
+          <button id="btnZoomOut" class="hud-btn" type="button" aria-label="Alejar">−</button>
+          <button id="btnZoomReset" class="hud-btn" type="button" aria-label="Ajustar mapa" title="Ajustar mapa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </button>
+        </div>
+
+        <!-- Match progress pill -->
+        <div class="match-pill" id="matchPill">
+          <span id="matchStats">0/15 looteadas</span>
+          <button id="btnResetMatch" class="reset-mini" type="button" title="Reiniciar partida">Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: LISTA Y BUSCADOR -->
+      <section id="viewList" class="view">
+        <div class="list-header">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Buscar ciudad, zona o cuadrícula (ej: Ripton, C4)..." autocomplete="off" />
+            <button id="btnClearSearch" class="clear-search hidden" type="button" aria-label="Limpiar">✕</button>
+          </div>
+          <div class="filter-bar inline" id="listFilterBar"></div>
+        </div>
+        <div id="listContainer" class="list-container"></div>
+      </section>
+
+      <!-- VIEW 3: TODOS LOS MAPAS -->
+      <section id="viewMaps" class="view">
+        <div class="maps-header">
+          <h2>Elegí un mapa de PUBG PC</h2>
+          <p id="mapsSummary">9 mapas · 181 ubicaciones verificadas · 100% offline</p>
+        </div>
+        <div id="mapsGrid" class="maps-grid"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-tab="map" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span>Mapa</span>
+      </button>
+      <button class="nav-btn" data-tab="list" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+        <span>Lista</span>
+      </button>
+      <button class="nav-btn" data-tab="maps" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Mapas</span>
+      </button>
+    </nav>
+
+    <!-- Pin Detail Bottom Sheet -->
+    <div id="pinBackdrop" class="sheet-backdrop hidden"></div>
+    <aside id="pinSheet" class="bottom-sheet hidden" aria-live="polite">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <div class="sheet-badges">
+          <span id="sheetNum" class="badge-num">#01</span>
+          <span id="sheetKind" class="badge-kind">Sala Secreta</span>
+          <span id="sheetGrid" class="badge-grid">C4</span>
+        </div>
+        <button id="btnCloseSheet" class="close-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <h3 id="sheetTitle" class="sheet-title">Referencia</h3>
+      <p id="sheetMeta" class="sheet-meta">Sector · Coordenadas</p>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <span class="info-label">Cómo abrir / Acceso</span>
+          <p id="sheetKey"></p>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Botín esperado</span>
+          <p id="sheetLoot"></p>
+        </div>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="btnSheetZoom" class="btn-secondary" type="button">Zoom ×4 aquí</button>
+        <button id="btnSheetCheck" class="btn-primary" type="button">Marcar looteada</button>
+      </div>
+    </aside>
+
+    <!-- Map Guide Modal -->
+    <div id="guideModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="guideTitle">Guía del Mapa</h3>
+          <button id="btnCloseGuide" class="close-btn" type="button" aria-label="Cerrar">✕</button>
+        </div>
+        <div id="guideBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Wake status toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
