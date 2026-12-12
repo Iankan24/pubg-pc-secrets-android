@@ -6,7 +6,7 @@ App offline para Android con mapas interactivos de alta resolución (`2048×2048
 
 Descargá la última versión lista para instalar en tu celular desde la sección de Releases:
 
-👉 **[Descargar Secretos-PUBG-PC.apk (v1.0.0)](https://github.com/Iankan24/pubg-secretos-pc/releases/latest/download/Secretos-PUBG-PC.apk)**
+👉 **[Descargar Secretos-PUBG-PC.apk (v1.0.0)](https://github.com/Iankan24/pubg-pc-secrets-android/releases/latest/download/Secretos-PUBG-PC.apk)**
 
 *(En Android, habilitá "Instalar apps desconocidas" si el sistema te lo pide al abrir el APK).*
 
